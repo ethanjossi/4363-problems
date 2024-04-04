@@ -40,9 +40,14 @@ module mipspipe(clock);
       MEMWBIR = nop; // no-ops placed in pipeline latches
       // INSERT INSTRUCTIONS HERE
       for (i=0;i<=31;i=i+1) Regs[i] = i; // initialize registers
-      IMemory[0] = 32'h8c210003; // Parse these instructions
-      IMemory[1] = 32'hac020000;
-      IMemory[2] = 32'h00642820;
+      IMemory[0] = 32'h8c210003; // lw $r1, 3[$r1]   // Loads the value in data memory at 3[$r1] into $r1
+      IMemory[1] = 32'hac020000; // sw $r2, 0[$r0]   // puts value in $r2 into data memory at address in $r0
+      IMemory[2] = 32'h00642820; // add $r5 = $r3 + $r4
+      IMemory[3] = 32'h00412820; // ADD $r5, $r2, $r1  // adds r2 and r1 stores in r5
+      IMemory[4] = 32'h8ca30004; // LW $3, 4($5)
+      IMemory[5] = 32'h8c420000; // LW $2, 0($2)
+      IMemory[6] = 32'h00a31825; // OR $3, $5, $3
+      IMemory[7] = 32'haca20000; // SW $3, 0($5)
       // Data memory goes here
       for (j=3;j<=1023;j=j+1) IMemory[j] = nop; // Initialize rest of the instructions to nop
       DMemory[0] = 32'h00000000; // All 0's
@@ -67,7 +72,7 @@ module mipspipe(clock);
       else if (IDEXop==ALUop) begin // ALU operation
          case (IDEXIR[5:0]) // R-type instruction
            32: EXMEMALUOut <= Ain + Bin; // add operation
-
+	   37: EXMEMALUOut <= Ain | Bin; // OR operation
            default: ; // other R-type operations [to be implemented]
          endcase
       end
