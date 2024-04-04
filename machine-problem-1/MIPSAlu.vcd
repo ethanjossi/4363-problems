@@ -1,0 +1,60 @@
+$date
+	Fri Mar 29 12:38:14 2024
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	100ps
+$end
+$scope module test_ALU $end
+$var wire 1 ! Zero $end
+$var wire 32 " ALUOut [31:0] $end
+$var reg 32 # A [31:0] $end
+$var reg 4 $ ALUctl [3:0] $end
+$var reg 32 % B [31:0] $end
+$scope module U0 $end
+$var wire 32 & A [31:0] $end
+$var wire 4 ' ALUctl [3:0] $end
+$var wire 32 ( B [31:0] $end
+$var wire 1 ! Zero $end
+$var reg 32 ) ALUOut [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 )
+b1111111111111111111111111111111 (
+bx '
+b1111111111111111111111111111111 &
+b1111111111111111111111111111111 %
+bx $
+b1111111111111111111111111111111 #
+b0 "
+1!
+$end
+#100
+0!
+b1111111111111111111111111111111 "
+b1111111111111111111111111111111 )
+b0 $
+b0 '
+#200
+b1 $
+b1 '
+#300
+b11111111111111111111111111111110 "
+b11111111111111111111111111111110 )
+b10 $
+b10 '
+#400
+1!
+b0 "
+b0 )
+b110 $
+b110 '
+#600
