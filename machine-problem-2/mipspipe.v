@@ -43,6 +43,7 @@ module mipspipe(clock);
       // IMemory[0] = 32'h8c210003; // lw $r1, 3[$r1]   // Loads the value in data memory at 3[$r1] into $r1
       // IMemory[1] = 32'hac020000; // sw $r2, 0[$r0]   // puts value in $r2 into data memory at address in $r0
       // IMemory[2] = 32'h00642820; // add $r5 = $r3 + $r4
+      // WHat code did yo uand add and how. HOw did you check for correctness,  
       /****************** WITH NOPS **********************/
       IMemory[0] = nop;
       IMemory[1] = nop;
@@ -65,14 +66,14 @@ module mipspipe(clock);
       IMemory[18] = nop; 	 // Hazard prevention
       IMemory[19] = nop; 	 // Hazard prevention
       IMemory[20] = nop; 	 // Hazard prevention
+      IMemory[21] = 32'haca30000; // SW $3, 0($5)
       /******************************************************/
       /****************** WITHOUT NOPS **********************/
       IMemory[0] = 32'h00412820; // ADD $r5, $r2, $r1  // adds r2 and r1 stores in r5
       IMemory[1] = 32'h8ca30004; // LW $3, 4($5)
       IMemory[2] = 32'h8c420000; // LW $2, 0($2)
       IMemory[3] = 32'h00a31825; // OR $3, $5, $3
-      IMemory[4] = 32'haca20000; // SW $3, 0($5)
-      IMemory[5] = 32'haca20000; // SW $3, 0($5)
+      IMemory[4] = 32'haca30000; // SW $3, 0($5)
       /******************************************************/
       // Data memory goes here
       for (j=6;j<=1023;j=j+1) IMemory[j] = nop; // Initialize rest of the instructions to nop
