@@ -1,4 +1,4 @@
-all: compile
+all: compile run
 
 compile:
 	iverilog test_mipspipe.v -o MIPSPIPE

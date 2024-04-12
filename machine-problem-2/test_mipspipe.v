@@ -17,8 +17,17 @@ module test_mipspipe;
   initial begin
     clock = 0;
     clock_cycle=4'h0;
-    #160  $finish;
+    #350;
+    $finish;
   end
+
+//  final begin
+//    $display("Register outputs:");
+//    $display("R2: %h\n", u_mipspipe.Regs[2]);
+//    $display("R3: %h\n", u_mipspipe.Regs[2]);
+//    $display("R5: %h\n", u_mipspipe.Regs[5]);
+//    $display("DMemory[3]: %h\n", u_mipspipe.DMemory[3]);
+//  end
   
 // 10 unit clock cycle
   always 
@@ -41,6 +50,13 @@ module test_mipspipe;
      $display("\t EX/MEM.op = %h\n",u_mipspipe.EXMEMop);
      $display("MEM/WB registers\n\t MEM/WB.rd = %d, MEM/WB.rt = %d",u_mipspipe.MEMWBrd,u_mipspipe.MEMWBrt,"\n\t MEM/WB.value = %h",u_mipspipe.MEMWBValue);
      $display("\t EX/MEM.op = %h\n",u_mipspipe.MEMWBop);
+     $display("Register outputs:");
+     $display("R1: %h", u_mipspipe.Regs[1]);
+     $display("R2: %h", u_mipspipe.Regs[2]);
+     $display("R3: %h", u_mipspipe.Regs[3]);
+     $display("R5: %h", u_mipspipe.Regs[5]);
+     $display("DMemory[3]: %h", u_mipspipe.DMemory[3]);
+     $display("MEMWBop: %h", u_mipspipe.MEMWBop);
      end
       
 // log to a vcd (variable change dump) file
@@ -49,5 +65,6 @@ module test_mipspipe;
       $dumpfile("test_mipspipe.vcd");
       $dumpvars;
    end
+
 
 endmodule
