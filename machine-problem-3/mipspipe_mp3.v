@@ -28,18 +28,23 @@ module mipspipe_mp3 (clock);
    assign IDEXop = IDEXIR[31:26]; // opcode
 
 
+   // EX-EX FORWARDING
   // The bypass to input A from the MEM stage for an ALU operation
-  assign bypassAfromMEM = (IDEXrs == EXMEMrd) & (IDEXrs!=0) & (EXMEMop==ALUop);
+  assign bypassAfromMEM = (EXMEMrd == IDEXrs) & (IDEXrs!=0) & (EXMEMop==ALUop);
   // The bypass to input B from the MEM stage for an ALU operation
-  assign bypassBfromMEM = 0;
+  assign bypassBfromMEM = (EXMEMrd == IDEXrt) & (IDEXrt!=0) & (EXMEMop==ALUop); // FILL THESE IN
+
+  // MEM-EX FORWARDING FOR R-FORMAT
   // The bypass to input A from the WB stage for an ALU operation
-  assign bypassAfromALUinWB = 0;
+  assign bypassAfromALUinWB = (MEMWBrd == IDEXrs) & (IDEXrs != 0) & (EXMEMop==ALUop);
   // The bypass to input B from the WB stage for an ALU operation
-  assign bypassBfromALUinWB = 0; 
+  assign bypassBfromALUinWB = (MEMWBrd == IDEXrt) & (IDEXrt != 0) & (EXMEMop==ALUop); 
+  
+  // MEM-EX FORWARDING FOR LW
   // The bypass to input A from the WB stage for an LW operation
-  assign bypassAfromLWinWB = (IDEXrs == MEMWBIR[20:16]) & (IDEXrs!=0) & (MEMWBop==LW);
+  assign bypassAfromLWinWB = (MEMWBrt == IDEXrs) & (IDEXrs !=0 ) & (MEMWBop==LW);
   // The bypass to input B from the WB stage for an LW operation
-  assign bypassBfromLWinWB = 0;
+  assign bypassBfromLWinWB = (MEMWBrt == IDEXrt) & (IDEXrt != 0) & (MEMWBop==LW);
 
   // The A input to the ALU is bypassed from MEM if there is a bypass there,
   // Otherwise from WB if there is a bypass there, and otherwise comes from the IDEX register
@@ -47,7 +52,7 @@ module mipspipe_mp3 (clock);
 
   // The B input to the ALU is bypassed from MEM if there is a bypass there,
   // Otherwise from WB if there is a bypass there, and otherwise comes from the IDEX register
-  assign Bin = IDEXB;
+  assign Bin = bypassBfromMEM ? EXMEMALUOut : (bypassBfromALUinWB | bypassBfromLWinWB) ? MEMWBValue: IDEXB; // FILL THIS IN
 
 
   reg [5:0] i; // used to initialize latches
@@ -62,16 +67,16 @@ module mipspipe_mp3 (clock);
   
     for (i = 0;i<=31;i = i+1) Regs[i] = i; // initialize latches
   
-    IMemory[0] = 32'h00412820;
-    IMemory[1] = 32'h8ca30004;
-    IMemory[2] = 32'haca70005;
-    IMemory[3] = 32'h00602020;
-    IMemory[4] = 32'h01093020;
-    IMemory[5] = 32'hac06000c;  
-    IMemory[6] = 32'h00c05020;
-    IMemory[7] = 32'h8c0b0010;
-    IMemory[8] = 32'h00000020;  
-    IMemory[9] = 32'h002b6020;
+    IMemory[0] = 32'h00412820; // ADD $5, $2, $1
+    IMemory[1] = 32'h8ca30004; // LW  $3, 4($5) LW base, target, offset
+    IMemory[2] = 32'haca70005; // SW  $7, 5($5) SW base, target, offset
+    IMemory[3] = 32'h00602020; // ADD $4, $3, $zero
+    IMemory[4] = 32'h01093020; // ADD $6, $8, $9
+    IMemory[5] = 32'hac06000c; // SW  $6, 12($0)
+    IMemory[6] = 32'h00c05020; // ADD $10, $6, $0 rd, rs, rt
+    IMemory[7] = 32'h8c0b0010; // LW $11, 16($0)
+    IMemory[8] = 32'h00000020; // ADD $0, $0, $0
+    IMemory[9] = 32'h002b6020; // ADD $12, $1, $11
     for (j=10; j<=1023; j=j+1) IMemory[j] = nop;
     
     DMemory[0] = 32'h00000000;

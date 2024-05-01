@@ -50,4 +50,14 @@ module test_mipspipe;
       $dumpvars;
    end
 
+   final begin
+     $display("Register outputs:");
+     $display("R1: %h", u_mipspipe.Regs[1]);
+     $display("R2: %h", u_mipspipe.Regs[2]);
+     $display("R3: %h", u_mipspipe.Regs[3]);
+     $display("R5: %h", u_mipspipe.Regs[5]);
+     $display("DMemory[3]: %h", u_mipspipe.DMemory[3]);
+     $display("MEMWBop: %h", u_mipspipe.MEMWBop);
+   end
+
 endmodule
